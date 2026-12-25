@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REG-Net | AVSS 2024 · Younkwan Lee</title>
+  <meta name="description" content="REG-Net learns to generate industrial defects and recognize them from a few examples. PyTorch code, experiments, and an interactive training example.">
+  <meta name="citation_title" content="Self-Supervised Industrial Image Generation for Defect Recognition Under Limited Data">
+  <meta name="citation_author" content="Lee, Younkwan">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="2024 IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS)">
+  <meta name="citation_doi" content="10.1109/AVSS61716.2024.10672565">
+  <meta name="citation_firstpage" content="1">
+  <meta name="citation_lastpage" content="7">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Self-Supervised Industrial Image Generation for Defect Recognition Under Limited Data</h1>
+    <p class="venue">AVSS 2024</p>
+    <p><a href="https://youn720lee.github.io/">Younkwan Lee</a></p>
+    <p>Global Technology Research, Samsung Electronics</p>
+    <nav aria-label="Publication resources">
+      <a href="https://doi.org/10.1109/AVSS61716.2024.10672565"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Paper</a>
+      <a href="https://github.com/youn720lee/reg-net"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code</a>
+      <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17v-4m5 4V8m5 9V4"/></svg>Results</a>
+      <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6L3 9v5h7V9H4m17-4h-4l-3 4v5h7V9h-6M3 14v4m11-4v4"/></svg>BibTeX</a>
+    </nav>
+  </header>
+  <main>
+    <section class="showcase" aria-label="Defect generation example">
+      <div class="samples">
+        <figure><figcaption>Normal image</figcaption><img src="assets/washer.png" alt="A procedurally rendered steel washer" width="384" height="384"></figure>
+        <figure><figcaption>Defect mask</figcaption><img id="mask" src="assets/mask-6.png" alt="White region indicating the hole" width="384" height="384"></figure>
+        <figure><figcaption>REG-Net output</figcaption><img id="output" src="assets/result-6.png" alt="The model fills the selected region of the washer" width="256" height="256"></figure>
+      </div>
+      <div class="selector" hidden>
+        <span>Mask position</span>
+        <button type="button" aria-pressed="true" data-index="6">Upper right</button>
+        <button type="button" aria-pressed="false" data-index="7">Lower right</button>
+        <button type="button" aria-pressed="false" data-index="14">Left</button>
+      </div>
+      <p class="caption">Synthetic washer demo · Three saved outputs from a short training run. <a href="https://github.com/youn720lee/reg-net/blob/main/docs/experiments.md#washer-demo">Run this example</a></p>
+    </section>
+    <section>
+      <h2>Abstract</h2>
+      <p>A factory can collect hundreds of images of normal parts before it sees a handful of defects. In this setting, a generator trained in isolation may produce convincing images that teach a classifier very little. <strong>REG-Net</strong> lets the classifier guide the generator as they learn together.</p>
+      <p>The generator first learns to fill in missing regions of normal parts. For each defect type, a second stage aligns the features of the two branches and combines them with attention. Once training ends, a single RGB image is enough for classification.</p>
+    </section>
+    <section>
+      <h2>REG-Net Architecture</h2>
+      <a href="assets/architecture.svg"><img class="architecture" src="assets/architecture.svg" width="1080" height="436" alt="Training combines masked inpainting with ConvNeXt. Inference sends ConvNeXt features directly to the binary head."></a>
+      <p><strong>Learning to generate defects.</strong> A kernel prediction network learns local filters for both semantic features and RGB values. Only pixels under the mask change. At the start of each new epoch, the previous generator supplies extra defect examples.</p>
+      <p><strong>Learning to recognize defects.</strong> The defect-guided loss compares the two branches after global average pooling. Attention combines their 96-channel features for classification. The deployed model keeps ConvNeXt and the binary head.</p>
+    </section>
+    <section id="results">
+      <h2>Classification on MVTec AD</h2>
+      <p>The paper reports accuracy on five random partitions. Each partition uses one third of each defect type for training and holds out the remaining images for evaluation.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Paper Table 2">
+        <table>
+          <caption>Accuracy (%) from Table 2, with an arithmetic mean across partitions</caption>
+          <thead><tr><th>Training</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>Mean</th></tr></thead>
+          <tbody>
+            <tr><th>Baseline</th><td>71.81</td><td>74.14</td><td>76.25</td><td>78.89</td><td>69.18</td><td>74.05</td></tr>
+            <tr><th>Separate</th><td>45.90</td><td>48.70</td><td>47.16</td><td>42.31</td><td>42.60</td><td>45.33</td></tr>
+            <tr><th>Joint without attention</th><td>81.16</td><td>80.74</td><td>81.55</td><td>75.11</td><td>79.16</td><td>79.54</td></tr>
+            <tr class="best"><th>REG-Net</th><td>84.17</td><td>85.51</td><td>88.35</td><td>80.74</td><td>84.88</td><td>84.73</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Across these partitions, mean accuracy rises by 5.19 percentage points when the model uses attention. The <a href="https://github.com/youn720lee/reg-net/blob/main/docs/experiments.md">experiment guide</a> lists the generation results, training defaults and implementation choices. The published scores have yet to be reproduced with this release.</p>
+    </section>
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <pre><code>@inproceedings{lee2024self,
+  title={Self-Supervised Industrial Image Generation for Defect Recognition Under Limited Data},
+  author={Lee, Younkwan},
+  booktitle={2024 IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS)},
+  pages={1--7},
+  year={2024},
+  doi={10.1109/AVSS61716.2024.10672565}
+}</code></pre>
+      <div class="actions"><button type="button" id="copy" hidden>Copy BibTeX</button><a href="assets/REG-Net.bib" download>Download .bib</a></div>
+    </section>
+  </main>
+  <footer>REG-Net · AVSS 2024 &nbsp; / &nbsp; <a href="https://github.com/youn720lee/reg-net">View the PyTorch implementation</a></footer>
+</body>
+</html>

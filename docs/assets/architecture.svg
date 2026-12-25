@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 436" role="img" aria-labelledby="title desc">
+  <title id="title">REG-Net training and inference</title>
+  <desc id="desc">Training fuses masked generation features and ConvNeXt features. During inference ConvNeXt feeds the binary head directly.</desc>
+  <defs>
+    <marker id="end" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0,0 L6,3 0,6Z" fill="#546882"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif; font-size:17px; text-anchor:middle; fill:#19334d}
+      .step {font-weight:700; letter-spacing:2px; font-size:15px; text-anchor:start}
+      .label {font-weight:700; font-size:19px}
+      .note {font-size:15px; fill:#4f6580}
+      .flow {fill:none; stroke:#546882; stroke-width:2.2; marker-end:url(#end); stroke-linejoin:round}
+      .gen {fill:#fff0e2; stroke:#e79461}
+      .cls {fill:#e4efff; stroke:#7aa3df}
+      .head {fill:#dbf3ec; stroke:#54ac97}
+    </style>
+  </defs>
+  <rect width="1080" height="436" fill="white" rx="20"/>
+  <text x="36" y="40" class="step">TRAINING</text>
+  <text x="1044" y="40" class="note" style="text-anchor:end">After epoch 1, a frozen generator creates additional training pairs.</text>
+  <path class="flow" d="M184 160 H204 V106 H228"/>
+  <path class="flow" d="M184 160 H204 V224 H228"/>
+  <path class="flow" d="M448 106 H596 V146 H635"/>
+  <path class="flow" d="M448 224 H596 V184 H635"/>
+  <path class="flow" d="M818 165 H863"/>
+  <path d="M509 108 V222" stroke="#8c74be" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="36" y="121" width="148" height="78" rx="10" fill="#f2f4f8" stroke="#aab7c7"/>
+  <text x="110" y="156" class="label">Image</text><text x="110" y="179" class="note">+ training mask</text>
+  <rect x="230" y="69" width="218" height="74" rx="10" class="gen"/>
+  <text x="339" y="101" class="label">Inpainting</text><text x="339" y="124">−SSIM</text>
+  <rect x="230" y="187" width="218" height="74" rx="10" class="cls"/>
+  <text x="339" y="220" class="label">ConvNeXt</text><text x="339" y="243" class="note">RGB only</text>
+  <text x="509" y="94">F<tspan baseline-shift="sub" font-size="13">g</tspan></text>
+  <text x="509" y="248">F<tspan baseline-shift="sub" font-size="13">cls</tspan></text>
+  <rect x="454" y="146" width="110" height="38" rx="19" fill="#f0e8fe"/>
+  <text x="509" y="171" style="fill:#6644a8">DR loss</text>
+  <rect x="637" y="126" width="181" height="78" rx="10" fill="#f0e8fe" stroke="#b596de"/>
+  <text x="727" y="159" class="label">Attention</text><text x="727" y="182">feature fusion</text>
+  <rect x="865" y="126" width="179" height="78" rx="10" class="head"/>
+  <text x="955" y="159" class="label">Binary head</text><text x="955" y="182">Cross-entropy</text>
+  <path d="M36 286 H1044" stroke="#d6dfe7" stroke-width="1.5"/>
+  <text x="36" y="321" class="step">INFERENCE</text>
+  <rect x="36" y="345" width="148" height="60" rx="10" fill="#f2f4f8" stroke="#aab7c7"/>
+  <text x="110" y="381" class="label">Image</text>
+  <path class="flow" d="M184 375 H228"/>
+  <rect x="230" y="345" width="218" height="60" rx="10" class="cls"/>
+  <text x="339" y="381" class="label">ConvNeXt</text>
+  <path class="flow" d="M448 375 H635"/>
+  <text x="538" y="363">F<tspan baseline-shift="sub" font-size="13">cls</tspan></text>
+  <rect x="637" y="345" width="181" height="60" rx="10" class="head"/>
+  <text x="727" y="381" class="label">Binary head</text>
+  <path class="flow" d="M818 375 H863"/>
+  <text x="955" y="381" class="label">Good / Defect</text>
+</svg>

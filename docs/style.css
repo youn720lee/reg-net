@@ -1,0 +1,66 @@
+@font-face {
+  font-family: "Google Sans";
+  src: url("assets/google-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/noto-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body { font: 1rem/1.6 "Noto Sans", sans-serif; margin: 0; color: #464646 }
+header { text-align: center; margin: 0 auto; padding: 5.25rem 1.5rem 3.8rem; font: 1.25rem/1.5 "Google Sans", sans-serif }
+h1, h2, .venue, strong, figcaption { color: #363636 }
+h1, h2, .venue { font-family: "Google Sans", sans-serif; text-align: center; line-height: 1.13; text-wrap: balance; font-weight: 600; letter-spacing: -.025em }
+h1 { font-size: clamp(2rem, 4.1vw, 3rem); max-width: 61rem; margin: 0 auto 1.5rem }
+.venue { font-size: 1.42rem; margin-bottom: 1rem }
+h2 { font-size: 2rem; margin: 0 0 1.4rem }
+header p, figure { margin: 0 }
+a, button { color: #186ebd; text-decoration: none }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #1577cd; outline-offset: 4px }
+nav, .selector, .actions { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; justify-content: center; margin-top: 1.25rem }
+nav a { display: inline-flex; align-items: center; gap: .44rem; padding: .48rem 1.2rem; background: #363636; color: white; font: 1rem/1.5 "Noto Sans", sans-serif; border-radius: 2rem }
+nav a:hover { text-decoration: none; background: #191919 }
+nav svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+section { max-width: 53rem; margin: 3.7rem auto; padding: 0 1.5rem; scroll-margin-top: 2.5rem }
+.showcase { max-width: none; padding: 1.6rem 1.5rem; background: #f5f5f5; margin: 0; text-align: center }
+.samples { max-width: 65rem; display: grid; margin: auto; grid-template-columns: repeat(3, 1fr); gap: .75rem }
+figure { border: 1px solid #bcbcbc; border-radius: .65rem; overflow: hidden; background: white }
+figcaption { padding: .54rem .2rem; font-size: 1.18rem; font-weight: 500 }
+img { display: block; width: 100%; height: auto }
+.caption, caption { margin: 1rem 0 0; font-size: .9rem; color: #555 }
+button { font: inherit; cursor: pointer; border: 1px solid #b9cfe2; background: white; padding: .28rem .95rem; border-radius: 2rem }
+button:hover { background: #eaf4ff }
+button[aria-pressed=true] { color: white; background: #255994; border-color: #255994 }
+.selector { font-size: .92rem }
+.selector span { font-weight: 600; margin-right: .3rem }
+.scroll, pre { overflow: auto }
+table { border-collapse: collapse; min-width: 100%; font-size: .94rem; font-variant-numeric: tabular-nums; text-align: right }
+td, th { padding: .62rem .7rem; border-bottom: 1px solid #ddd; white-space: nowrap }
+th:first-child { text-align: left }
+tbody th { font-weight: 400 }
+thead { border-top: 2px solid #666; border-bottom: 1px solid #777 }
+.best, .best th { color: #144677; font-weight: 700; background: #eaf4fc }
+caption { caption-side: bottom; padding: .65rem 0 }
+pre { padding: 1.4rem; font-size: .91rem; background: #f5f5f5; border-radius: .35rem; white-space: pre-wrap; overflow-wrap: anywhere }
+.actions { gap: 1rem; font-size: .92rem }
+footer { text-align: center; font-size: .9rem; padding: 2rem 1.5rem; background: #f5f5f5 }
+[hidden] { display: none }
+@media (max-width: 640px) {
+  header { padding: 2.75rem 1rem 2rem; font-size: 1.05rem }
+  h2 { font-size: 1.65rem }
+  section { margin: 2.6rem auto; padding: 0 1rem }
+  .samples { gap: .35rem }
+  figcaption { font-size: clamp(.65rem, 2.85vw, .96rem) }
+  .showcase { padding: 1.3rem .55rem }
+  .selector { gap: .3rem; font-size: .8rem }
+  .selector span { width: 100% }
+  .selector button { padding: .37rem .62rem }
+  .caption { font-size: .8rem; padding: 0 .5rem }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 7.7rem)) }
+  nav a { justify-content: center; font-size: .89rem; padding: .5rem .6rem }
+}

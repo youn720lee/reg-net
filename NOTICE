@@ -1,0 +1,17 @@
+REG-Net
+Self-Supervised Industrial Image Generation for Defect Recognition Under Limited Data
+Younkwan Lee, AVSS 2024
+https://doi.org/10.1109/AVSS61716.2024.10672565
+
+This repository implements the method described in the paper. The architecture
+illustration is a new schematic. The washer images originate from the procedural
+example in examples/make_demo.py. No MVTec AD images, paper PDF, or pretrained
+weights are bundled.
+
+REG-Net uses PyTorch and torchvision, including torchvision's ConvNeXt.
+The inpainting module is inspired by MISF (Li et al., CVPR 2022).
+Optional evaluation uses torch-fidelity and LPIPS.
+
+The project page uses Google Sans and Noto Sans from the MambaWeave project
+page assets. Their respective SIL Open Font License notices are in
+docs/assets/GoogleSans-OFL.txt and docs/assets/NotoSans-OFL.txt.

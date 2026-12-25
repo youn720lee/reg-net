@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regnet-defect"
+version = "0.1.0"
+description = "REG-Net for recognition-friendly industrial defect generation (AVSS 2024)"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+metrics = ["torch-fidelity>=0.3.0", "lpips>=0.1.4"]
+
+[project.urls]
+Homepage = "https://youn720lee.github.io/reg-net/"
+Repository = "https://github.com/youn720lee/reg-net"
+Paper = "https://doi.org/10.1109/AVSS61716.2024.10672565"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["regnet*"]
+
+[tool.ruff]
+line-length = 100
